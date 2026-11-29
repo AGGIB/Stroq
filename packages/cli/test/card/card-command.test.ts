@@ -186,6 +186,8 @@ describe('stroq card', () => {
     expect(code).toBe(0);
     expect(out).toMatch(/^stroq card\b/);
     expect(out).toContain('--days');
+    expect(out).toContain('The card counts links for specific shell command patterns.');
+    expect(out).toContain('`stroq replay` can show other');
   });
 });
 
