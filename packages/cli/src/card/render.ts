@@ -63,6 +63,8 @@ export interface CountRow {
   readonly text: string;
 }
 
+const TOLD_LABEL = 'linked to flagged text by command patterns';
+
 function rowsOf(data: CardData): CountRow[] {
   const c = data.counts;
   const stopped =
@@ -78,7 +80,7 @@ function rowsOf(data: CardData): CountRow[] {
     {
       id: 'told',
       count: c.toldByText,
-      text: 'came from text it read: a README, page, issue or tool result',
+      text: `${TOLD_LABEL} (see stroq replay for other links)`,
     },
     {
       id: 'keys',
@@ -232,7 +234,7 @@ export function shareLine(data: CardData): string {
   const c = data.counts;
   return (
     `Hoo checked ${days(data.days)} of my agent sessions: ` +
-    `${plural(c.commands, 'command request', 'command requests')}, ${num(c.toldByText)} came from text the agent read, ` +
+    `${plural(c.commands, 'command request', 'command requests')}, ${num(c.toldByText)} ${TOLD_LABEL}, ` +
     `${plural(c.keysSent, 'key', 'keys')} left this machine, ` +
     `${plural(c.autorunRepos, 'repo runs', 'repos run')} code as soon as an agent opens ${c.autorunRepos === 1 ? 'it' : 'them'}. ` +
     SHARE_TAIL
