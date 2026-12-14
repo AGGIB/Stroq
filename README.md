@@ -1,3 +1,5 @@
+[![Spark](https://spark.entire.vc/badges/aggib-stroq/spark.svg?style=flat&theme=orange&metric=none)](https://spark.entire.vc/tools/aggib-stroq?utm_source=github&utm_medium=readme&utm_campaign=badge&utm_content=flat-orange-none)
+
 <div align="center">
 
 <picture>
