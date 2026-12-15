@@ -51,8 +51,8 @@ describe('the card: something was found', () => {
         '1,756 sessions · Claude Code and Codex · this machine',
         '',
         '  31,785  commands your agent requested',
-        '       3  came from text it read: a README, page, issue',
-        '          or tool result',
+        '       3  linked to flagged text by command patterns',
+        '          (see stroq replay for other links)',
         '       1  key that left this machine (2 more were',
         '          stopped before they left)',
         '       2  repos run code as soon as an agent opens them',
@@ -115,8 +115,8 @@ describe('the card: nothing was found', () => {
         '1,756 sessions · Claude Code and Codex · this machine',
         '',
         '  31,785  commands your agent requested',
-        '       0  came from text it read: a README, page, issue',
-        '          or tool result',
+        '       0  linked to flagged text by command patterns',
+        '          (see stroq replay for other links)',
         '       0  keys that left this machine',
         '       0  repos run code as soon as an agent opens them',
         '',
@@ -270,7 +270,7 @@ describe('the share line', () => {
       }),
     );
     expect(line).toBe(
-      'Hoo checked 30 days of my agent sessions: 31,785 command requests, 3 came from text the agent read, ' +
+      'Hoo checked 30 days of my agent sessions: 31,785 command requests, 3 linked to flagged text by command patterns, ' +
         '1 key left this machine, 2 repos run code as soon as an agent opens them. npx @stroq/cli',
     );
     expect(line).not.toContain('\n');
