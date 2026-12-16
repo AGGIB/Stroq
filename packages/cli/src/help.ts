@@ -213,11 +213,13 @@ export const COMMANDS: readonly CommandHelp[] = [
     name: 'card',
     synopsis: 'card [--days <n>] [--json] [--share] [--plain] [--no-animation]',
     about: [
-      'what your agents did in the last days, from your own Claude Code and Codex sessions:',
-      'commands run, how many a text they had read told them to run, keys sent to another',
-      'company, and repositories that run code as soon as an agent opens them. Nothing runs',
-      'and nothing is sent; it exits 0 whatever it finds. `stroq show <n>` prints the',
-      'evidence behind one of the moments it lists.',
+      'a summary of your own Claude Code, Codex and Cursor sessions from recent days:',
+      'shell command requests, links to flagged text by command pattern, keys sent, and',
+      'repositories that run code as soon as an agent opens them.',
+      'The card counts links for specific shell command patterns. `stroq replay` can show other',
+      'links to text an agent read, such as a shared URL.',
+      'Nothing runs and nothing is sent. It exits 0 whatever it finds.',
+      '`stroq show <n>` prints the evidence behind a moment on the card.',
     ],
     flags: [
       ['--days <n>', 'how many days back (1 to 365; default 30)'],

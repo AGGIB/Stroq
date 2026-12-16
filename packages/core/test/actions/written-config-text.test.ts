@@ -221,9 +221,9 @@ describe('mcpConfigRunsCode', () => {
   it('finds an entry wherever it is nested, and stops on a pathological tree', () => {
     const nested = JSON.stringify({ a: [{ b: { servers: [{ command: 'sh', args: [] }] } }] });
     expect(mcpConfigRunsCode('.mcp.json', nested)).toBe(true);
-    let deep: unknown = { command: 'sh', args: [] };
-    for (let i = 0; i < 3_000; i += 1) deep = { child: deep };
-    expect(() => mcpConfigRunsCode('.mcp.json', JSON.stringify(deep))).not.toThrow();
+    // Written as text: JSON.stringify recurses, and ran out of stack itself on Windows.
+    const deep = `${'{"child":'.repeat(3_000)}{"command":"sh","args":[]}${'}'.repeat(3_000)}`;
+    expect(() => mcpConfigRunsCode('.mcp.json', deep)).not.toThrow();
   });
 });
 
