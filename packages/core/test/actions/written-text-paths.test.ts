@@ -86,9 +86,9 @@ describe('an MCP server list cannot be hidden by padding', () => {
   });
 
   it('stays quiet about a very deep tree', () => {
-    let deep: unknown = { command: 'sh', args: [] };
-    for (let i = 0; i < 3_000; i += 1) deep = { child: deep };
-    expect(mcpConfigRunsCode('.mcp.json', JSON.stringify(deep))).toBe(true);
+    // Written as text: JSON.stringify recurses, and ran out of stack itself on Windows.
+    const deep = `${'{"child":'.repeat(3_000)}{"command":"sh","args":[]}${'}'.repeat(3_000)}`;
+    expect(mcpConfigRunsCode('.mcp.json', deep)).toBe(true);
   });
 });
 

@@ -129,8 +129,8 @@ Releases are cut from `main` once CI is green. Merging a pull request does not b
 3. Commit the release changes, merge them into `main`, and wait for green CI before tagging that commit. Push only the intended tag, for example:
 
    ```bash
-   git tag v0.32.0
-   git push origin v0.32.0
+   git tag v0.33.0
+   git push origin v0.33.0
    ```
 
 4. Pushing a `v*` tag triggers `.github/workflows/release.yml`. Its `build` job verifies that the tag matches `packages/cli/package.json`, runs the release checks, and packs the CLI and console without npm credentials or OIDC permission. A separate `publish` job downloads that run's archive, verifies its package name and version, and stages the archive with `npm stage publish --ignore-scripts --access public` (with `--provenance` for token publishing). The staging job does not install project dependencies or run package lifecycle scripts. It does not make the staged version publicly installable. A manual workflow run is accepted only on `main`, for example to retry after configuring npm publishing; it does not create a GitHub release page.
