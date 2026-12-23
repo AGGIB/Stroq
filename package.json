@@ -39,13 +39,13 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@types/node": "24.19.2",
+    "@types/node": "24.19.5",
     "@vitest/coverage-v8": "4.1.12",
     "fast-check": "^4.10.3",
-    "prettier": "3.10.1",
+    "prettier": "3.10.3",
     "smol-toml": "1.9.1",
     "tsup": "8.5.1",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "typescript": "5.9.3",
     "vitest": "4.1.12",
     "yaml": "2.9.1"
