@@ -1,3 +1,9 @@
 # The console is its own small project, kept out of the CLI's workspace so the CLI never
 # depends on Next.js. `stroq console` only ships the static files from `out/`.
 packages: []
+overrides:
+  # Alert 18: vite 8.3.0 to 8.3.6 let a dev server that listens on the network run code. Dev
+  # only (vitest); Next.js does not use vite, and no dev server of vite is started here. 8.3.7
+  # is inside vitest's range; kept on 8.3 so this stays a patch update, lift it when vitest
+  # asks for a later vite.
+  vite: ~8.3.7

@@ -11,6 +11,8 @@ overrides:
   # parent's range, this only lifts the floor until magicast asks for it itself.
   source-map-js: ^1.2.2
   # GHSA alerts 3, 4 and 5: vite 8.2.0 to 8.2.3 bundle a launch-editor that can run a command
-  # from a crafted file path, mostly on Windows. Dev only (vitest); the code is in vite's dev
-  # server, which this repository never starts. 8.2.4 is inside vitest's range.
-  vite: ^8.2.4
+  # from a crafted file path, mostly on Windows. Alert 17: vite 8.3.0 to 8.3.6 let a dev server
+  # that listens on the network run code. Dev only (vitest); the code is in vite's dev server,
+  # which this repository never starts. 8.3.7 is inside vitest's range; kept on 8.3 so this
+  # stays a patch update, lift it when vitest asks for a later vite.
+  vite: ~8.3.7
