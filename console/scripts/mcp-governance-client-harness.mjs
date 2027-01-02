@@ -14,7 +14,7 @@ export function governanceHarness(open = false) {
   let cursor = 0,
     dirty = false,
     output,
-    clock = Date.now(),
+    clock,
     serial = 0;
   const slots = [],
     effects = [],
@@ -71,6 +71,10 @@ export function governanceHarness(open = false) {
     changed: 0,
     recheck: fixtures.governanceRecheck(),
   };
+  // The fake clock starts once the fixtures exist. Read before them, it could be a millisecond
+  // behind the preview's own time, so the preview's two minutes were not over when a test
+  // moved the clock on by two minutes and one millisecond.
+  clock = Date.now();
   const clone = (v) => JSON.parse(JSON.stringify(v));
   async function request(path, body, signal) {
     calls.push({ path, body: body === undefined ? undefined : clone(body), signal });
